@@ -1,0 +1,27 @@
+[package]
+name = "multiplatform-app-launcher"
+version = "0.1.0"
+description = "A Tauri App"
+authors = ["alevidals"]
+edition = "2021"
+
+[lib]
+# El sufijo _lib evita conflictos en Windows
+name = "multiplatform_app_launcher_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0", features = [ "tray-icon" ] }
+tauri-plugin-opener = "2"
+tauri-plugin-global-shortcut = "2.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+walkdir = "2.3"                      
+windows_shortcuts = "0.0.1"
+windows = { version = "0.48", features = ["Win32_UI_Shell", "Win32_Graphics_Imaging", "Win32_UI_WindowsAndMessaging"] }
+base64 = "0.21"
+image = "0.24"
+regex = "1.11.1"
